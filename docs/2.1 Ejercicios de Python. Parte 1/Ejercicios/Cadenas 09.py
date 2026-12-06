@@ -1,0 +1,5 @@
+fecha = input("Fecha de nacimiento (dd/mm/aaaa): ")
+dia, mes, anio = fecha.split("/")
+print("Día:", int(dia))
+print("Mes:", int(mes))
+print("Año:", int(anio))
