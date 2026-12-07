@@ -11,9 +11,9 @@ La topología `MiPrimerScript` está compuesta por el contenedor Docker **Networ
 
 | Dispositivo | Interfaz | Dirección IP | Máscara | Función |
 | :--- | :--- | :--- | :--- | :--- |
-| **NAT1** | `nat0` | `192.168.122.1` | `255.255.255.0` | Servidor DHCP y salida a Internet para el NAC. |
-| **NAC** | `eth0` | `192.168.122.15` (DHCP) | `255.255.255.0` | Estación de ejecución del script en Python 3. |
-| **R1** | `Gi0/0` | `192.168.122.70` | `255.255.255.0` | Interfaz de administración accesible vía Telnet. |
+| **NAT1** | `nat0` | `192.168.42.1` | `255.255.255.0` | Servidor DHCP y salida a Internet para el NAC. |
+| **NAC** | `eth0` | `192.168.42.15` (DHCP) | `255.255.255.0` | Estación de ejecución del script en Python 3. |
+| **R1** | `Gi0/0` | `192.168.42.70` | `255.255.255.0` | Interfaz de administración accesible vía Telnet. |
 | **R1** | `Loopback 0` | `1.1.1.1` | `255.255.255.255` | Interfaz virtual configurada mediante script. |
 | **R1** | `Loopback 1` | `2.2.2.2` | `255.255.255.255` | Segunda interfaz virtual configurada mediante script. |
 
