@@ -70,3 +70,22 @@ Se construyó una topología en GNS3 integrando el Network Automation Container 
 
 Próximo paso:
 Migrar hacia conexiones seguras mediante SSH utilizando bibliotecas especializadas de automatización de redes como Netmiko.
+
+### Práctica 6
+Más scripts en Python para la automatización de redes.
+Estado: Completada.
+
+Se construyeron y validaron tres escenarios de red distintos en GNS3 (comunicación punto a punto entre routers, red LAN e interconexión de dos segmentos LAN), desarrollando un script independiente para cada topología en `src/practica_06/` para automatizar la configuración de interfaces, gateways y consulta de tablas de enrutamiento vía Telnet.
+
+Próximo paso:
+Implementar conexiones seguras mediante SSH utilizando bibliotecas modernas de automatización de redes como Netmiko y NAPALM.
+
+
+### Práctica 7-8
+   Gestión de datos, API REST y pruebas unitarias.
+   Estado: Completada.
+
+   Se estructuró el inventario de dispositivos en `data/dispositivos.json`, se implementaron funciones de lectura, consulta y validación en `src/gestion_datos.py` respaldadas por 9 pruebas unitarias en `tests/test_gestion_datos.py`, y se diseñaron los endpoints REST en `docs/practica-07/README.md`.
+
+   Próximo paso:
+   Implementar la API REST funcional utilizando el framework Flask para administrar los dispositivos de red mediante peticiones HTTP.

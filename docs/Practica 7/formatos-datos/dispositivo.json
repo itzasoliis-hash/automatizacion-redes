@@ -1,0 +1,7 @@
+{
+  "id": 1,
+  "nombre": "Router-R1",
+  "tipo": "Router",
+  "ip": "192.168.6.70",
+  "estado": "Activo"
+}
