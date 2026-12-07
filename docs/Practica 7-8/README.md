@@ -62,3 +62,20 @@ Se implementaron **9 pruebas unitarias** utilizando el módulo estándar `unitte
 ### Comando de ejecución y resultados
 ```bash
 python -m unittest discover -s tests -v
+
+---
+
+6. Fundamentos de API RESTAPI (Interfaz de Programación de Aplicaciones): Conjunto de reglas y definiciones que permiten que dos componentes de software se comuniquen e intercambien datos entre sí.REST (Representational State Transfer): Estilo de arquitectura web sin estado (stateless) que utiliza los métodos estándar de HTTP para operar sobre recursos identificados mediante URLs.Recurso y Endpoint: Un recurso es cualquier entidad administrable del sistema (ej. un dispositivo de red), mientras que un endpoint es la ruta URL exacta donde se expone ese recurso (ej. /api/dispositivos).Protocolo HTTP (Solicitud vs. Respuesta): La solicitud (request) es enviada por el cliente indicando el método, la URL, encabezados y cuerpo JSON; la respuesta (response) es devuelta por el servidor con el resultado, los datos solicitados y un código de estado numérico.Códigos de estado HTTP: Números de tres dígitos que indican el resultado de la petición (200 OK, 201 Created, 400 Bad Request, 404 Not Found, 500 Internal Server Error).
+
+---
+
+Relación de métodos HTTP en el proyecto
+Método HTTPOperaciónAplicación en el proyectoGETConsultarObtener la lista completa de dispositivos o consultar uno específico por su ID.POSTCrearRegistrar un nuevo dispositivo validado dentro del inventario JSON.PUTActualizarModificar los datos (como IP o estado) de un dispositivo existente.DELETEEliminarDar de baja o eliminar un dispositivo del registro por su ID.
+
+---
+
+7. Diseño de los Endpoints de la API (/api/dispositivos)MétodoEndpointInformación que recibeOperación que realizaRespuesta esperadaCódigos HTTPGET/api/dispositivosNinguna (parámetros opcionales en URL).Carga y lista todos los dispositivos almacenados en dispositivos.json.Arreglo JSON con todos los dispositivos registrados.200 OKGET/api/dispositivos/<id>Identificador numérico <id> en la URL (ej. /1).Busca el dispositivo con ese ID mediante buscar_dispositivo().Objeto JSON del dispositivo encontrado o mensaje de error.200 OK, 404 Not FoundPOST/api/dispositivosObjeto JSON en el cuerpo (body) con nombre, tipo, ip y estado.Valida los campos con validar_dispositivo(), asigna nuevo ID y guarda en JSON.Objeto JSON del dispositivo creado con su nuevo ID asignado.201 Created, 400 Bad RequestPUT/api/dispositivos/<id><id> en la URL y objeto JSON con los campos a actualizar en el cuerpo.Localiza el dispositivo por ID, valida los nuevos datos y actualiza el registro.Objeto JSON actualizado o error si el ID no existe / datos inválidos.200 OK, 400 Bad Request, 404 Not FoundDELETE/api/dispositivos/<id>Identificador numérico <id> en la URL (ej. /1).Busca el dispositivo por ID y lo remueve de la lista persistida en JSON.Mensaje JSON confirmando la eliminación del registro.200 OK, 404 Not Found
+
+---
+
+8. ConclusionesItzallana Johanna Solis Barron:Organizar los datos de los dispositivos de red en un formato estructurado como JSON permite que la información de la infraestructura sea legible, portátil y fácil de procesar de forma automatizada sin depender de valores escritos directamente dentro del código. Frente a otros formatos como XML o YAML, JSON ofrece una integración directa con los diccionarios y listas de Python y constituye el estándar de comunicación para construir una API REST, la cual se diferencia de una API tradicional por seguir las convenciones sin estado del protocolo HTTP sobre recursos y endpoints bien definidos. Implementar pruebas unitarias con unittest antes de construir el servidor web en Flask demostró ser fundamental para validar de manera aislada que nuestras funciones de lectura, búsqueda y validación rechazan datos vacíos o con tipos incorrectos, evitando fallos en cadena cuando se integren en una aplicación más grande.
