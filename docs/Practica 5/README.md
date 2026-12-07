@@ -44,5 +44,4 @@ La topología `MiPrimerScript` está compuesta por el contenedor Docker **Networ
 
 ## 7. Conclusión individual
 
-**Itzallana Johanna Solis Barron:**
 En esta práctica experimenté la transición fundamental de modelar dispositivos de red con datos estáticos en Python a interactuar directamente con un router real virtualizado en GNS3 para modificar su configuración de manera automatizada. Al integrar el *Network Automation Container* con `R1` mediante la biblioteca `telnetlib`, comprendí cómo un script puede emular una sesión de administrador, esperar los mensajes exactos de autenticación del equipo y ejecutar bloques completos de comandos como la creación de interfaces Loopback y el enrutamiento OSPF en cuestión de segundos. Asimismo, identifiqué las limitaciones de seguridad de Telnet al transmitir texto plano y la importancia de proteger las credenciales dentro del código y del repositorio en GitHub, preparando el terreno para migrar hacia protocolos cifrados como SSH con bibliotecas modernas como Netmiko en las siguientes etapas del proyecto.

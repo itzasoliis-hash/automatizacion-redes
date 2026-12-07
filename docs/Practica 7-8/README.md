@@ -146,7 +146,6 @@ Se propone la siguiente estructura de endpoints para administrar los dispositivo
 
 ## 8. Conclusiones
 
-### Itzallana Johanna Solis Barron
 
 La organización de los datos de los dispositivos de red mediante un formato estructurado como JSON permite que la información de la infraestructura sea legible, portátil y fácil de procesar de manera automatizada, evitando depender de valores escritos directamente dentro del código. Al comparar formatos como JSON, XML y YAML, se identificó que JSON ofrece una integración directa con los diccionarios y las listas de Python, además de ser ampliamente utilizado como estándar para el intercambio de información en las API REST.
 
