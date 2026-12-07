@@ -89,3 +89,12 @@ Implementar conexiones seguras mediante SSH utilizando bibliotecas modernas de a
 
    Próximo paso:
    Implementar la API REST funcional utilizando el framework Flask para administrar los dispositivos de red mediante peticiones HTTP.
+
+### Práctica 9-10
+   Desarrollo de una API REST con Flask para la gestión de dispositivos de red.
+   Estado: Completada.
+
+   Se implementó el servidor REST en `src/api/app.py` con Flask exponiendo las operaciones CRUD (`GET`, `POST`, `PUT`, `DELETE`) sobre `/api/dispositivos` con persistencia en `data/dispositivos.json` y documentación en `docs/practica-08/README.md`.
+
+   Próximo paso:
+   Consumir y validar los endpoints de la API REST desde Postman y clientes automatizados.   

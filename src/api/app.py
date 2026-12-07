@@ -1,10 +1,11 @@
 import json
 from pathlib import Path
 from flask import Flask, jsonify, request
+from werkzeug.exceptions import BadRequest
 
 app = Flask(__name__)
 
-# Localizar el archivo data/dispositivos.json
+# Ruta al inventario JSON
 RUTA_DATOS = Path(__file__).resolve().parents[2] / "data" / "dispositivos.json"
 
 
@@ -20,6 +21,40 @@ def guardar_dispositivos(dispositivos):
         json.dump(dispositivos, archivo, indent=4, ensure_ascii=False)
 
 
+# --- Manejadores de errores controlados ---
+@app.errorhandler(BadRequest)
+def manejar_json_invalido(error):
+    return jsonify({
+        "error": "Solicitud incorrecta",
+        "mensaje": "El cuerpo de la petición no contiene un formato JSON válido"
+    }), 400
+
+
+@app.errorhandler(404)
+def manejar_ruta_no_encontrada(error):
+    return jsonify({
+        "error": "Recurso no encontrado",
+        "mensaje": "La ruta o el identificador solicitado no existe en la API"
+    }), 404
+
+
+@app.errorhandler(405)
+def manejar_metodo_no_permitido(error):
+    return jsonify({
+        "error": "Método no permitido",
+        "mensaje": "El método HTTP utilizado no está permitido para este endpoint"
+    }), 405
+
+
+@app.errorhandler(500)
+def manejar_error_interno(error):
+    return jsonify({
+        "error": "Error interno del servidor",
+        "mensaje": "Ocurrió un problema inesperado al procesar la solicitud"
+    }), 500
+
+
+# --- Endpoints de la API ---
 @app.route("/", methods=["GET"])
 def inicio():
     return jsonify({
@@ -28,36 +63,45 @@ def inicio():
     }), 200
 
 
-# A. READ: Consultar todos los dispositivos
 @app.route("/api/dispositivos", methods=["GET"])
 def obtener_dispositivos():
     dispositivos = cargar_dispositivos()
     return jsonify(dispositivos), 200
 
 
-# B. READ: Consultar un dispositivo por ID
 @app.route("/api/dispositivos/<int:id>", methods=["GET"])
 def obtener_dispositivo(id):
     dispositivos = cargar_dispositivos()
     for dispositivo in dispositivos:
         if dispositivo["id"] == id:
             return jsonify(dispositivo), 200
-    return jsonify({"error": "Dispositivo no encontrado"}), 404
+    return jsonify({
+        "error": "Dispositivo no encontrado",
+        "mensaje": f"No existe un dispositivo con el identificador {id}"
+    }), 404
 
 
-# C. CREATE: Registrar un nuevo dispositivo
 @app.route("/api/dispositivos", methods=["POST"])
 def agregar_dispositivo():
-    nuevo = request.get_json(silent=True)
+    nuevo = request.get_json()
     if not isinstance(nuevo, dict):
-        return jsonify({"error": "Se requiere un objeto JSON válido"}), 400
+        return jsonify({
+            "error": "Solicitud incorrecta",
+            "mensaje": "Se requiere un objeto JSON válido"
+        }), 400
 
     campos = ["nombre", "tipo", "ip", "estado"]
     for campo in campos:
         if campo not in nuevo:
-            return jsonify({"error": f"Falta el campo obligatorio: {campo}"}), 400
+            return jsonify({
+                "error": "Solicitud incorrecta",
+                "mensaje": f"Los campos nombre, tipo, ip y estado son obligatorios (falta: {campo})"
+            }), 400
         if not isinstance(nuevo[campo], str) or not nuevo[campo].strip():
-            return jsonify({"error": f"El campo {campo} no puede estar vacío"}), 400
+            return jsonify({
+                "error": "Solicitud incorrecta",
+                "mensaje": f"El campo '{campo}' debe ser texto y no puede estar vacío"
+            }), 400
 
     dispositivos = cargar_dispositivos()
     nuevo["id"] = max([d["id"] for d in dispositivos], default=0) + 1
@@ -70,19 +114,27 @@ def agregar_dispositivo():
     }), 201
 
 
-# D. UPDATE: Actualizar un dispositivo existente
 @app.route("/api/dispositivos/<int:id>", methods=["PUT"])
 def actualizar_dispositivo(id):
-    datos = request.get_json(silent=True)
+    datos = request.get_json()
     if not isinstance(datos, dict):
-        return jsonify({"error": "Se requiere un objeto JSON válido"}), 400
+        return jsonify({
+            "error": "Solicitud incorrecta",
+            "mensaje": "Se requiere un objeto JSON válido"
+        }), 400
 
     campos = ["nombre", "tipo", "ip", "estado"]
     for campo in campos:
         if campo not in datos:
-            return jsonify({"error": f"Falta el campo obligatorio: {campo}"}), 400
+            return jsonify({
+                "error": "Solicitud incorrecta",
+                "mensaje": f"Los campos nombre, tipo, ip y estado son obligatorios (falta: {campo})"
+            }), 400
         if not isinstance(datos[campo], str) or not datos[campo].strip():
-            return jsonify({"error": f"El campo {campo} no puede estar vacío"}), 400
+            return jsonify({
+                "error": "Solicitud incorrecta",
+                "mensaje": f"El campo '{campo}' debe ser texto y no puede estar vacío"
+            }), 400
 
     dispositivos = cargar_dispositivos()
     for dispositivo in dispositivos:
@@ -97,10 +149,12 @@ def actualizar_dispositivo(id):
                 "dispositivo": dispositivo
             }), 200
 
-    return jsonify({"error": "Dispositivo no encontrado"}), 404
+    return jsonify({
+        "error": "Dispositivo no encontrado",
+        "mensaje": f"No existe un dispositivo con el identificador {id}"
+    }), 404
 
 
-# E. DELETE: Eliminar un dispositivo
 @app.route("/api/dispositivos/<int:id>", methods=["DELETE"])
 def eliminar_dispositivo(id):
     dispositivos = cargar_dispositivos()
@@ -108,9 +162,14 @@ def eliminar_dispositivo(id):
         if dispositivo["id"] == id:
             dispositivos.remove(dispositivo)
             guardar_dispositivos(dispositivos)
-            return jsonify({"mensaje": "Dispositivo eliminado correctamente"}), 200
+            return jsonify({
+                "mensaje": f"Dispositivo con ID {id} eliminado correctamente"
+            }), 200
 
-    return jsonify({"error": "Dispositivo no encontrado"}), 404
+    return jsonify({
+        "error": "Dispositivo no encontrado",
+        "mensaje": f"No existe un dispositivo con el identificador {id}"
+    }), 404
 
 
 if __name__ == "__main__":
